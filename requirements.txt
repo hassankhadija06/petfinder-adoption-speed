@@ -1,0 +1,20 @@
+# What the website needs. Use Python 3.12.
+# Install from the PetFinder Competition folder:  python -m pip install -r requirements.txt
+# Start the website:                              python src/server.py
+
+# The website
+flask
+pillow
+
+# The adoption speed model
+scikit-learn==1.9.1
+lightgbm
+catboost
+joblib
+numpy
+pandas
+scipy
+
+# The photo models
+torch
+torchvision

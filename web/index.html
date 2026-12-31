@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Their Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Courier+Prime&family=Raleway:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--beige:#e8e5d8;--white:#f7f6f2;--orange:#d96b27;--sage:#7a9e7e;--brown:#6e3b2e;--ink:#4a4a4a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Raleway,sans-serif;font-weight:300;color:var(--ink);background:var(--white);line-height:1.7}
+h1,h2{font-family:'Caveat Brush',cursive;font-weight:400;line-height:.95}
+h2{color:var(--orange);font-size:clamp(2.4rem,5vw,3.4rem);margin-bottom:20px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:18px 4vw;background:#6e3b2e55;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.2em}
+nav div{display:flex;flex-wrap:wrap;gap:14px}
+nav a{padding:3px 8px}
+nav a.on{background:#ffffff40}
+
+/* Hero: add hero.jpg beside this file to use a real photograph */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;color:#fff;background:linear-gradient(#e8e5d833,#c9a96e33),url(hero.jpg) center/cover,linear-gradient(#97ab9d 0,#d8d5bd 58%,#b9a06a 60%,#cdb681)}
+.hero svg.art{position:absolute;right:3vw;bottom:0;width:min(50vw,560px)}
+.copy{position:relative;padding:90px 7vw;max-width:640px;text-shadow:0 2px 12px #6e3b2e66}
+h1{font-size:clamp(4rem,10vw,8rem);transform:rotate(-3deg)}
+.copy p{font-size:1.15rem;font-weight:400;max-width:30ch;margin:22px 0}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:0;border-radius:40px;padding:13px 30px;font:700 .85rem Raleway,sans-serif;letter-spacing:.15em;cursor:pointer;text-shadow:none}
+.btn:hover{background:var(--brown)}
+.wag{transform-origin:100px 250px;animation:wag 1.4s ease-in-out infinite alternate}
+@keyframes wag{to{transform:rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.wag{animation:none}html{scroll-behavior:auto}}
+
+.band{background:var(--beige);text-align:center;padding:70px 6vw}
+.band p{font-size:clamp(1.2rem,2.4vw,1.6rem);max-width:760px;margin:auto}
+b{font-weight:700}
+.factors{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center;padding:0 6vw 70px}
+.badge{width:90px;height:90px;border-radius:50%;background:var(--beige);margin:-45px auto 18px;display:grid;place-items:center}
+.badge svg{width:46px;height:46px}
+h3{font-size:.85rem;letter-spacing:.2em;font-weight:400}
+h3:after{content:"";display:block;width:36px;height:1px;background:#bbb4a0;margin:14px auto}
+.factors p{font-size:.9rem}
+
+.split{background:var(--white)}
+.card{padding:56px 6vw 80px;text-align:center;background:linear-gradient(#a9bcae,#d8d5bd 70%,#b9a06a 70%);scroll-margin-top:0}
+.card h2{color:var(--brown);margin-bottom:8px}
+.card>p{font-weight:700;color:#3b2019}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,300px));gap:30px;justify-content:center;margin:34px 0}
+.ticket{background:var(--white);border:3px dashed var(--brown);border-radius:24px;padding:24px;transform:rotate(-1.5deg);min-width:0}
+.ticket:nth-child(even){transform:rotate(1.5deg)}
+.ticket h3{font-weight:700;letter-spacing:.1em;overflow-wrap:anywhere}
+.ticket h3:after{display:none}
+.ticket strong{display:block;font:400 2.4rem/1 'Caveat Brush',cursive;color:var(--orange);margin:12px 0}
+.ticket p{font-size:.85rem;overflow-wrap:anywhere}
+.meter{display:flex;gap:6px;margin:16px 0}
+.meter i{flex:1;height:10px;border-radius:5px;background:var(--beige)}
+.meter i.lit{background:var(--sage)}
+.formside{padding:70px 6vw}
+.formside>*{max-width:900px;margin-left:auto;margin-right:auto}
+.formside>h2{text-align:center}
+#offline{text-align:center;color:#a33c12;font-weight:700;margin-bottom:20px}
+#offline[hidden],.warn[hidden]{display:none}
+.warn{color:#a33c12;font-weight:700;font-size:.85rem}
+form{display:grid;gap:30px}
+fieldset{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px;border:0;padding:0;min-width:0}
+legend{font:400 1.6rem 'Caveat Brush',cursive;color:var(--brown);width:100%;border-bottom:2px dashed #cfc9b4;margin-bottom:12px;padding:0}
+fieldset>*{grid-column:span 2;min-width:0;align-self:end}
+fieldset>.half{grid-column:span 3}
+label{font-weight:400;font-size:.85rem}
+input,select,textarea{display:block;width:100%;min-width:0;margin-top:4px;padding:11px 14px;border:1.5px solid #cfc9b4;border-radius:14px;background:#fff;font:400 1rem Raleway,sans-serif;color:var(--ink)}
+fieldset>.wide{grid-column:1/-1}
+
+select[hidden]{display:none}
+.pets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.pets button{border:1.5px solid #cfc9b4;border-radius:40px;padding:8px 18px;background:#fff;color:var(--ink);font:700 .8rem Raleway,sans-serif;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pets button[aria-current=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.pets .add{border-style:dashed;color:var(--orange)}
+.pets button:disabled,.link:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--brown);font:700 .75rem Raleway,sans-serif;letter-spacing:.1em;cursor:pointer;text-decoration:underline}
+.link[hidden]{display:none}
+.breed{position:relative;font-weight:400;font-size:.85rem}
+.hint{margin-left:6px;color:var(--brown);font-size:.8rem}
+.breed ul{position:absolute;left:0;right:0;top:100%;z-index:5;list-style:none;margin-top:4px;padding:6px;max-height:240px;overflow:auto;background:#fff;border:1.5px solid #cfc9b4;border-radius:14px;box-shadow:0 10px 24px #6e3b2e33;font-size:.95rem}
+.breed li{padding:6px 10px;border-radius:8px;cursor:pointer}
+.breed li.active,.breed li[role=option]:hover{background:var(--beige)}
+/* The real file box lies invisibly over the whole area, so clicking and dropping both work */
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:4px;padding:26px 16px;border:3px dashed #cfc9b4;border-radius:24px;background:#fff;text-align:center;transition:background .2s,border-color .2s}
+.drop svg{width:46px;height:46px}
+.drop input{position:absolute;inset:0;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--orange);background:#fdf6ef}
+.drop:hover .btn{background:var(--brown)}
+.drop:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.photos{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0}
+.photos[hidden]{display:none}
+.photos li{width:120px;text-align:center;font-size:.75rem}
+.photos img{display:block;width:120px;height:120px;object-fit:cover;border:1.5px solid #cfc9b4;border-radius:14px;background:var(--beige)}
+.photos span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.quote{position:relative;padding-top:90px}
+.tab{position:absolute;top:-36px;left:calc(50% - 36px);width:72px;height:72px;border-radius:50%;background:var(--beige);display:grid;place-items:center}
+.quote button{background:none;border:0;color:var(--orange);font:700 .75rem Raleway,sans-serif;letter-spacing:.2em;margin-top:30px;cursor:pointer}
+
+dialog{margin:auto;border:0;background:transparent;padding:10px;width:min(360px,100%);max-height:94vh;overflow:auto}
+dialog::backdrop{background:#3b201999}
+.receipt{background:#fffdf8;color:#3f342f;padding:26px 24px;font:400 .85rem/1.6 'Courier Prime',monospace;text-align:center;-webkit-mask:linear-gradient(#000 0 0) center/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 8px repeat-x;mask:linear-gradient(#000 0 0) center/100% calc(100% - 16px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 8px repeat-x}
+dialog[open] .receipt{animation:feed .9s ease-out}
+@keyframes feed{from{transform:translateY(-40px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.receipt h2{font-size:2.2rem;margin:6px 0}
+.receipt img{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px dashed var(--brown);margin:10px auto;display:block}
+.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-block:2px dashed #cfc9b4;padding:10px 0;margin:12px 0;text-align:left}
+.receipt dd{text-align:right;overflow-wrap:anywhere}
+.receipt .big{font:400 2.4rem/1.1 'Caveat Brush',cursive;color:var(--orange)}
+.receipt .hearts{color:var(--orange);font-size:1.3rem;letter-spacing:6px}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:12px}
+@media (prefers-reduced-motion:reduce){dialog[open] .receipt{animation:none}}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ body>:not(dialog){display:none!important}
+ dialog{position:static;margin:0 auto;max-height:none;overflow:visible}
+ dialog::backdrop{display:none}
+ .actions{display:none}
+ .receipt{animation:none!important}
+ .receipt section{break-inside:avoid}
+}
+
+@media (max-width:850px){
+ .factors{grid-template-columns:1fr 1fr;row-gap:70px}
+ .hero{align-items:flex-start;min-height:760px}
+ .copy{padding-top:150px}
+ .hero svg.art{width:92vw;right:0}
+}
+@media (max-width:1100px){fieldset>*{grid-column:span 3}}
+@media (max-width:500px){.factors{grid-template-columns:1fr}fieldset>*,fieldset>.half{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="paw" viewBox="0 0 48 48"><ellipse cx="24" cy="33" rx="12" ry="10"/><circle cx="9" cy="21" r="5"/><circle cx="18" cy="11" r="5"/><circle cx="30" cy="11" r="5"/><circle cx="39" cy="21" r="5"/></symbol>
+</svg>
+
+<nav>
+ <div><a class="on" href="#home">HOME</a><a href="#predict">PREDICT</a><a href="#how">HOW IT WORKS</a><a href="#about">ABOUT</a></div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="copy">
+  <h1>Find their forever</h1>
+  <p>Every whisker has a waiting story. See how fast yours might go home.</p>
+  <a class="btn" href="#predict">MEET THE PREDICTOR</a>
+ </div>
+ <svg class="art" viewBox="0 0 500 420" role="img" aria-label="Illustrated dog and cat sitting in a field">
+  <path class="wag" d="M100 330C30 330 15 270 45 220c14-23 45-14 35 8-20 35-10 62 45 60z" fill="#d96b27"/>
+  <path d="M90 420c-10-90 25-170 90-175s105 70 100 175z" fill="#d96b27"/>
+  <circle cx="190" cy="180" r="85" fill="#d96b27"/>
+  <path d="M120 120C60 100 55 200 100 235c30-15 40-70 20-115zM260 120c60-20 65 80 20 115-30-15-40-70-20-115z" fill="#6e3b2e"/>
+  <ellipse cx="190" cy="215" rx="48" ry="38" fill="#f7f6f2"/>
+  <g fill="#4a4a4a"><circle cx="162" cy="165" r="9"/><circle cx="218" cy="165" r="9"/><ellipse cx="190" cy="198" rx="17" ry="12"/></g>
+  <path d="M178 228q12 40 24 0z" fill="#c4544a"/>
+  <path d="M300 420c-5-70 20-130 70-130s80 60 70 130z" fill="#7a9e7e"/>
+  <path d="M312 255l5-85 40 40h35l38-40 5 85c-5 70-118 70-123 0z" fill="#7a9e7e"/>
+  <path d="M440 415c60-10 55-90 25-115" fill="none" stroke="#7a9e7e" stroke-width="24" stroke-linecap="round"/>
+  <g stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M340 250q9-10 18 0M392 250q9-10 18 0M366 275q9 9 18 0M335 270l-45-6M337 283l-42 8M415 270l45-6M413 283l42 8"/></g>
+ </svg>
+</header>
+
+<section class="band"><p>Hi! Tell us about your pet and we’ll predict how <b>quickly</b> and <b>easily</b> they’ll find a home.</p></section>
+
+<section class="factors" id="how">
+ <div><div class="badge"><svg viewBox="0 0 48 48" fill="#d96b27"><use href="#paw"/></svg></div><h3>AGE & BREED</h3><p>Puppies and kittens often find homes sooner.</p></div>
+ <div><div class="badge"><svg viewBox="0 0 48 48" fill="#6e3b2e"><path d="M24 42C-8 22 8-2 24 14 40-2 56 22 24 42z"/></svg></div><h3>PERSONALITY</h3><p>A warm, honest description helps people picture life together.</p></div>
+ <div><div class="badge"><svg viewBox="0 0 48 48" fill="#7a9e7e"><path d="M17 6h14v11h11v14H31v11H17V31H6V17h11z"/></svg></div><h3>HEALTH & VACCINES</h3><p>Clear health and vaccine details answer adopters’ first questions.</p></div>
+ <div><div class="badge"><svg viewBox="0 0 48 48" fill="#d96b27"><path d="M4 13h10l4-6h12l4 6h10v28H4zm20 4a10 10 0 100 20 10 10 0 000-20z"/></svg></div><h3>PHOTO QUALITY</h3><p>Listings with a photo tend to be adopted sooner than those without.</p></div>
+</section>
+
+<section class="split" id="predict">
+ <div class="formside">
+  <h2>Predict adoption speed</h2>
+  <p id="offline" role="alert" hidden>Start the server with python src/server.py, then open http://localhost:5000</p>
+  <div class="pets" id="pets" role="group" aria-label="Your pets"></div>
+  <form id="form">
+<fieldset><legend>The basics</legend>
+<label>Pet’s name<input name="name" id="name" placeholder="Biscuit"></label>
+<label>Type<select name="Type" id="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+<label>Age in months<input name="Age" type="number" min="0" max="255" value="3" required></label>
+<div class="breed half"><label for="Breed1Search">Main breed <span class="hint">Not sure? Choose Mixed Breed.</span></label><input id="Breed1Search" required role="combobox" aria-expanded="false" aria-controls="Breed1List" aria-autocomplete="list" autocomplete="off" placeholder="Type to search"><ul id="Breed1List" role="listbox" hidden></ul><select name="Breed1" id="Breed1" hidden></select></div>
+<div class="breed half"><label for="Breed2Search">Second breed</label><input id="Breed2Search" role="combobox" aria-expanded="false" aria-controls="Breed2List" aria-autocomplete="list" autocomplete="off" placeholder="Type to search"><ul id="Breed2List" role="listbox" hidden></ul><select name="Breed2" id="Breed2" hidden></select></div>
+<label>Gender<select name="Gender" id="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed group</option></select></label>
+<label>Pets in this listing<input name="Quantity" type="number" min="1" max="20" value="1" required></label>
+<div class="breed"><label for="StateSearch">State</label><input id="StateSearch" role="combobox" aria-expanded="false" aria-controls="StateList" aria-autocomplete="list" autocomplete="off" placeholder="Type to search"><ul id="StateList" role="listbox" hidden></ul><select name="State" id="State" hidden></select></div>
+</fieldset>
+<fieldset><legend>Looks</legend>
+<label>Main color<select name="Color1" id="Color1" required></select></label>
+<label>Second color<select name="Color2" id="Color2"></select></label>
+<label>Third color<select name="Color3" id="Color3"></select></label>
+<label class="half">Size when grown<select name="MaturitySize" id="MaturitySize"><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+<label class="half">Fur length<select name="FurLength" id="FurLength"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+</fieldset>
+<fieldset><legend>Health and care</legend>
+<label>Health<select name="Health" id="Health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+<label>Vaccinated<select name="Vaccinated" id="Vaccinated"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+<label>Dewormed<select name="Dewormed" id="Dewormed"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+<label>Sterilized<select name="Sterilized" id="Sterilized"><option value="1">Yes</option><option value="2">No</option><option value="3">Not sure</option></select></label>
+<label>Adoption fee (RM)<input name="Fee" type="number" min="0" max="3000" value="0" required></label>
+<label>Rescuer’s total listings<input name="rescuer_listings" type="number" min="1" max="500" value="1" required></label>
+</fieldset>
+<fieldset><legend>Their story</legend>
+<label class="wide">Videos<input name="VideoAmt" type="number" min="0" max="10" value="0" required></label>
+<label class="wide">Photos
+<span class="drop" id="drop">
+<svg viewBox="0 0 48 48" fill="#7a9e7e" aria-hidden="true"><path d="M4 13h10l4-6h12l4 6h10v28H4zm20 4a10 10 0 100 20 10 10 0 000-20z"/></svg>
+<span class="btn" id="photoButton">CHOOSE PHOTOS</span>
+<span>or drop them here. We analyse the first one.</span>
+<input name="photos" id="photo" type="file" accept="image/png,image/jpeg" multiple>
+</span></label>
+<ul class="wide photos" id="photoList" aria-label="Chosen photos" hidden></ul>
+<p class="wide warn" id="photoNote" role="status" hidden></p>
+<label class="wide">About them<textarea name="Description" rows="4" placeholder="Loves naps, gentle with children…"></textarea></label>
+</fieldset>
+<button class="btn" id="go">PREDICT</button>
+<button class="link" id="remove" type="button" hidden>REMOVE THIS PET</button>
+</form>
+ </div>
+ <div class="card" id="card">
+  <h2 id="headline" aria-live="polite"></h2>
+  <p id="note"></p>
+  <div class="tickets" id="tickets"></div>
+  <p>Every result is an estimate based on thousands of past pet listings. Actual adoption times can vary.</p>
+ </div>
+</section>
+
+<section class="band quote" id="about">
+ <div class="tab"><svg width="36" height="36" viewBox="0 0 48 48" fill="#7a9e7e"><use href="#paw"/></svg></div>
+ <p>You can’t buy happiness, but you can adopt something that sheds on it.</p>
+ <button id="share">PRINT YOUR RECEIPT →</button>
+</section>
+
+<dialog id="slip" aria-label="Adoption receipt">
+ <div class="receipt">
+  <svg width="40" height="40" viewBox="0 0 48 48" fill="#6e3b2e"><use href="#paw"/></svg>
+  <h2>Find Their Forever</h2>
+  <p id="rDate"></p>
+  <div id="rPets"></div>
+  <p>This is an estimate based on thousands of past pet listings. Actual adoption times can vary.</p>
+  <p>Thank you for helping them find a home ♡</p>
+ </div>
+ <div class="actions"><button class="btn" type="button" id="print">PRINT</button><button class="btn" type="button" id="close">CLOSE</button></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const LABELS = ["Same day!", "Within a week", "Within a month", "1 to 3 months", "100+ days"];
+let breeds = [];
+
+// Every pet has its own answers, photos and result. The form shows one pet at a time.
+let pets = [{values: {}, files: [], speed: null, error: ""}];
+let current = 0;
+// Compares what the server saw in the first photo with the chosen type. Empty when all is well
+function photoWarning({shows, values, files}) {
+  const photo = files.length > 1 ? "the first photo" : "this photo";
+  if (shows === "nothing") return `We couldn’t find a dog or cat in ${photo}. Please try another one, or carry on if it does show your pet.`;
+  const type = values.Type === "2" ? "cat" : "dog";
+  if ((shows === "dog" || shows === "cat") && shows !== type) return `${photo[0].toUpperCase() + photo.slice(1)} looks like a ${shows}, but the type is set to ${type}. Please check both.`;
+  return "";
+}
+// Runs as soon as a photo is chosen. If it fails there is no warning, and predicting still works
+async function checkPhoto(pet) {
+  const file = pet.files[0];
+  pet.shows = "";
+  if (!file) return;
+  const body = new FormData();
+  body.append("photo", file);
+  const reply = await fetch("/check_photo", {method: "POST", body}).then(r => r.json()).catch(() => ({}));
+  if (pet.files[0] !== file) return;  // another photo was chosen while this one was checked
+  pet.shows = reply.shows ?? "";
+  drawWarnings();
+}
+const petName = (pet, i) => pet.values.name?.trim() || (pets.length > 1 ? "Pet " + (i + 1) : "Your pet");
+const answers = () => [...$("form").elements].filter(el => el.name && el.type !== "file");
+
+function save() {
+  const pet = pets[current];
+  answers().forEach(el => pet.values[el.name] = el.value);
+}
+// Puts these photos in the file box and shows a small picture of each, with a remove button
+function showPhotos(files) {
+  const photos = new DataTransfer();
+  files.forEach(file => photos.items.add(file));
+  $("photo").files = photos.files;
+  document.querySelectorAll("#photoList img").forEach(img => URL.revokeObjectURL(img.src));
+  $("photoList").hidden = !files.length;
+  $("photoButton").textContent = files.length ? "CHOOSE DIFFERENT PHOTOS" : "CHOOSE PHOTOS";
+  $("photoList").replaceChildren(...files.map((file, i) => {
+    const item = document.createElement("li"), img = document.createElement("img");
+    const name = document.createElement("span"), remove = document.createElement("button");
+    img.src = URL.createObjectURL(file);
+    img.alt = "";
+    name.textContent = name.title = file.name;
+    remove.type = "button";
+    remove.className = "link";
+    remove.textContent = "REMOVE";
+    remove.setAttribute("aria-label", "Remove photo " + file.name);
+    remove.addEventListener("click", () => {
+      setPhotos(files.filter(other => other !== file));
+      ($("photoList").querySelectorAll("button")[i] ?? $("photo")).focus();
+    });
+    item.append(img, name, remove);
+    return item;
+  }));
+}
+// Called when photos are chosen or removed. Old results and warnings no longer apply
+function setPhotos(files) {
+  const pet = pets[current], first = pet.files[0];
+  pet.files = files;
+  clearResults();
+  showPhotos(files);
+  if (files[0] !== first) checkPhoto(pet);  // only the first photo is analysed
+  draw();
+}
+function show(i) {
+  current = i;
+  const {values, files} = pets[i];
+  $("form").reset();
+  if (values.Type) $("Type").value = values.Type;
+  fillBreeds();  // the breed list depends on the type, so it comes before the other answers
+  answers().forEach(el => { if (values[el.name] !== undefined) el.value = values[el.name]; });
+  syncSearches.forEach(sync => sync());
+  showPhotos(files);
+  draw();
+}
+function draw() {
+  const tabs = pets.map((pet, i) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.textContent = pets.length > 1 || pet.values.name?.trim() ? petName(pet, i) : "Pet 1";
+    tab.setAttribute("aria-current", i === current);
+    tab.addEventListener("click", () => go(i));
+    return tab;
+  });
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "add";
+  add.textContent = "+ ADD ANOTHER PET";
+  add.addEventListener("click", addPet);
+  $("pets").replaceChildren(...tabs, add);
+  $("remove").hidden = pets.length < 2;
+  $("go").textContent = pets.length > 1 ? `PREDICT ALL ${pets.length} PETS` : "PREDICT";
+  drawWarnings();
+}
+function drawWarnings() {
+  $("photoNote").textContent = photoWarning(pets[current]);
+  $("photoNote").hidden = !$("photoNote").textContent;
+  if (!$("go").disabled) drawTickets();  // while predicting, they are redrawn at the end
+}
+// One ticket per pet, with a summary for all of them above
+function drawTickets() {
+  const done = pets.filter(pet => pet.speed !== null);
+  const started = done.length > 0 || pets.some(pet => pet.error);
+  if (pets.length > 1 && done.length === pets.length) {
+    $("headline").textContent = `All ${pets.length} pets: ${LABELS[Math.max(...pets.map(pet => pet.speed))]}`;
+    $("note").textContent = "This is the longest estimated wait among them.";
+  } else {
+    $("headline").textContent = pets.length > 1 ? "Their adoption tickets" : "Adoption ticket";
+    $("note").textContent = !started ? "Fill in the form and press predict to see the estimate here."
+      : pets.length > 1 ? `${done.length} of ${pets.length} pets have a result.` : "";
+  }
+  $("tickets").replaceChildren(...pets.map((pet, i) => {
+    const ticket = document.createElement("div");
+    ticket.className = "ticket";
+    ticket.innerHTML = '<svg width="40" height="40" viewBox="0 0 48 48" fill="#6e3b2e"><use href="#paw"/></svg><h3></h3><strong></strong><div class="meter"><i></i><i></i><i></i><i></i><i></i></div>';
+    ticket.querySelector("h3").textContent = petName(pet, i);
+    ticket.querySelector("strong").textContent = pet.speed !== null ? LABELS[pet.speed] : pet.error ? "No result" : "Who’s waiting?";
+    ticket.querySelectorAll("i").forEach((bar, n) => bar.classList.toggle("lit", pet.speed !== null && n < 5 - pet.speed));
+    if (pet.error) {
+      const why = document.createElement("p");
+      why.textContent = pet.error;
+      ticket.append(why);
+    }
+    if (pet.speed !== null && photoWarning(pet)) {
+      const warning = document.createElement("p");
+      warning.className = "warn";
+      warning.textContent = photoWarning(pet) + " This estimate used the photo.";
+      ticket.append(warning);
+    }
+    if (pets.length > 1) {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "link";
+      edit.textContent = "EDIT";
+      edit.setAttribute("aria-label", "Edit " + petName(pet, i));
+      edit.addEventListener("click", () => { if (go(i)) $("predict").scrollIntoView(); });
+      ticket.append(edit);
+    }
+    return ticket;
+  }));
+}
+// Leaving a pet checks its answers first, because the browser only checks what the form shows
+function go(i) {
+  if (i === current) return true;
+  if (!$("form").reportValidity()) return false;
+  save();
+  show(i);
+  return true;
+}
+function addPet() {
+  if (!$("form").reportValidity()) return;
+  save();
+  const {State, rescuer_listings} = pets[current].values;  // these describe the person, so carry them over
+  pets.push({values: {State, rescuer_listings}, files: [], speed: null, error: ""});
+  clearResults();
+  show(pets.length - 1);
+  $("name").focus();
+}
+$("remove").addEventListener("click", () => {
+  pets.splice(current, 1);
+  clearResults();
+  show(Math.min(current, pets.length - 1));
+});
+// Pets are scored as a group, so any change makes every old result out of date
+const clearResults = () => pets.forEach(pet => Object.assign(pet, {speed: null, error: ""}));
+// Any kind of file can be dropped, so keep only the pictures
+function choosePhotos(files) {
+  const pictures = files.filter(file => file.type.startsWith("image/"));
+  if (pictures.length || !files.length) return setPhotos(pictures);
+  showPhotos(pets[current].files);  // nothing usable, so the earlier photos stay
+  $("photoNote").textContent = "That file isn’t a photo. Please use a JPG or PNG.";
+  $("photoNote").hidden = false;
+}
+["dragenter", "dragover", "dragleave", "drop"].forEach(name =>
+  $("photo").addEventListener(name, () => $("drop").classList.toggle("over", name === "dragenter" || name === "dragover")));
+function changed(e) {
+  if (!e.target.name) return;
+  if (e.target.id === "photo") return choosePhotos([...e.target.files]);
+  save();
+  clearResults();
+  draw();
+}
+$("form").addEventListener("input", changed);
+
+// A box you can type in to search a list. "thing" is the word used when nothing matches
+function combo(id, thing) {
+  const input = $(id + "Search"), list = $(id + "List"), select = $(id);
+  let active = 0;
+  const sync = () => input.value = select.selectedOptions[0]?.text ?? "";
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); sync(); };
+  const mark = () => {
+    [...list.children].forEach((li, i) => { li.classList.toggle("active", i === active); li.setAttribute("aria-selected", i === active); });
+    const li = list.children[active];
+    if (li?.id) { input.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({block: "nearest"}); }
+  };
+  const show = query => {
+    const q = query.trim().toLowerCase();
+    const found = [...select.options].filter(o => o.value && o.text.toLowerCase().includes(q))
+      .sort((a, b) => b.text.toLowerCase().startsWith(q) - a.text.toLowerCase().startsWith(q));
+    list.replaceChildren(...found.map((o, i) => {
+      const li = document.createElement("li");
+      li.textContent = o.text; li.id = id + "-" + i; li.dataset.value = o.value; li.setAttribute("role", "option");
+      return li;
+    }));
+    if (!found.length) list.innerHTML = `<li>No ${thing} found. Try another spelling.</li>`;
+    active = q ? 0 : Math.max(0, found.indexOf(select.selectedOptions[0]));
+    list.hidden = false; input.setAttribute("aria-expanded", "true"); mark();
+  };
+  const pick = li => { if (li?.dataset.value !== undefined) { const old = select.value; select.value = li.dataset.value; close(); if (select.value !== old) select.dispatchEvent(new Event("input", {bubbles: true})); } };
+  input.addEventListener("focus", () => { input.select(); show(""); });
+  input.addEventListener("click", () => { if (list.hidden) show(""); });
+  input.addEventListener("input", () => show(input.value));
+  input.addEventListener("blur", close);
+  list.addEventListener("mousedown", e => e.preventDefault());
+  list.addEventListener("click", e => pick(e.target.closest("li")));
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) return show("");
+      active = Math.max(0, Math.min(list.children.length - 1, active + (e.key === "ArrowDown" ? 1 : -1)));
+      mark();
+    } else if (e.key === "Enter" && !list.hidden) { e.preventDefault(); pick(list.children[active]); }
+    else if (e.key === "Escape") close();
+  });
+  return sync;
+}
+const syncSearches = [combo("Breed1", "breed"), combo("Breed2", "breed"), combo("State", "state")];
+
+// "first" is the starting choice. An empty value means the person must choose before predicting
+function fill(id, rows, idKey, nameKey, first) {
+  const list = first ? [first] : [];
+  rows.forEach(r => list.push(new Option(r[nameKey], r[idKey])));
+  $(id).replaceChildren(...list);
+}
+function fillBreeds() {
+  const rows = breeds.filter(b => b.Type === Number($("Type").value) && b.BreedID !== 307)
+    .concat({BreedID: 307, BreedName: "Mixed Breed"})
+    .sort((a, b) => a.BreedName.localeCompare(b.BreedName));
+  fill("Breed1", rows, "BreedID", "BreedName", new Option("", ""));
+  fill("Breed2", rows, "BreedID", "BreedName", new Option("None", 0));
+  syncSearches.forEach(sync => sync());
+}
+async function loadOptions() {
+  const data = await (await fetch("/options")).json();
+  breeds = data.breeds;
+  fillBreeds();
+  ["Color1", "Color2", "Color3"].forEach((id, i) => fill(id, data.colors, "ColorID", "ColorName", i ? new Option("None", 0) : new Option("Choose a color", "")));
+  fill("State", data.states, "StateID", "StateName");
+  const home = data.states.find(s => s.StateName === "Selangor");
+  if (home) $("State").value = home.StateID;
+  syncSearches.forEach(sync => sync());
+  save();
+  showPhotos(pets[current].files);
+  draw();
+}
+$("Type").addEventListener("change", fillBreeds);
+draw();
+loadOptions().catch(() => $("offline").hidden = false);
+
+// Text shown on the receipt, read from the lists so it matches what the person picked
+function describe(pet, i) {
+  const v = pet.values;
+  const text = id => [...$(id).options].find(o => o.value === v[id])?.text ?? "";
+  const breed = id => (breeds.find(b => b.BreedID === Number(id)) ?? {BreedName: "Mixed Breed"}).BreedName;
+  return [["Name", petName(pet, i)], ["Type", text("Type")],
+    ["Breed", breed(v.Breed1) + (v.Breed2 > 0 ? " / " + breed(v.Breed2) : "")],
+    ["Age", v.Age + " months"], ["Gender", text("Gender")], ["State", text("State")],
+    ["Vaccinated", text("Vaccinated")], ["Fee", "RM " + v.Fee]];
+}
+// All pets go in one request, because the model also looks at them as a group
+async function predictAll() {
+  const body = new FormData();
+  body.append("pets", JSON.stringify(pets.map(pet => pet.values)));
+  pets.forEach((pet, i) => pet.files.forEach(file => body.append("photos_" + i, file)));
+  try {
+    const reply = await fetch("/predict_all", {method: "POST", body});
+    if (reply.status === 404) throw new Error("An older copy of the server is still running. Close every Command Prompt window that runs it, start it again, then refresh this page.");
+    const data = await reply.json().catch(() => null);
+    if (!data) throw new Error("The server had a problem. The Command Prompt window has the details.");
+    if (!reply.ok) throw new Error(data.error);
+    pets.forEach((pet, i) => {
+      pet.speed = data.results[i].speed ?? null;
+      pet.error = data.results[i].error ?? "";
+    });
+  } catch (error) {
+    // The browser throws a TypeError when it cannot reach the server at all
+    const message = error instanceof TypeError ? "The server is not running. Start it, then try again." : error.message;
+    pets.forEach(pet => Object.assign(pet, {speed: null, error: message}));
+  }
+}
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  save();
+  $("go").disabled = true;
+  $("form").inert = $("pets").inert = $("tickets").inert = true;
+  $("share").textContent = "PRINT YOUR RECEIPT →";
+  $("headline").textContent = "Sniffing…";
+  $("card").scrollIntoView();
+  $("note").textContent = pets.length > 1 ? `Looking at all ${pets.length} pets together` : "";
+  await predictAll();
+  $("form").inert = $("pets").inert = $("tickets").inert = false;
+  $("go").disabled = false;
+  draw();
+});
+
+$("share").addEventListener("click", () => {
+  const ready = pets.map((pet, i) => ({pet, i})).filter(({pet}) => pet.speed !== null);
+  if (!ready.length) {
+    $("share").textContent = "PREDICT FIRST, THEN PRINT";
+    $("predict").scrollIntoView();
+    return;
+  }
+  $("rDate").textContent = new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+  document.querySelectorAll("#rPets img").forEach(img => URL.revokeObjectURL(img.src));
+  $("rPets").replaceChildren(...ready.map(({pet, i}) => {
+    const part = document.createElement("section");
+    const make = (tag, text, name) => {
+      const el = document.createElement(tag);
+      if (text) el.textContent = text;
+      if (name) el.className = name;
+      return el;
+    };
+    if (pet.files.length) {
+      const img = make("img");
+      img.alt = petName(pet, i);
+      img.src = URL.createObjectURL(pet.files[0]);
+      part.append(img);
+    }
+    const items = make("dl");
+    items.append(...describe(pet, i).flatMap(([key, value]) => [make("dt", key), make("dd", value)]));
+    part.append(items, make("p", "Estimated time to find a home"), make("p", LABELS[pet.speed], "big"),
+      make("p", "♥".repeat(5 - pet.speed) + "♡".repeat(pet.speed), "hearts"));
+    return part;
+  }));
+  $("slip").showModal(); $("slip").scrollTop = 0;
+});
+$("print").addEventListener("click", () => window.print());
+$("close").addEventListener("click", () => $("slip").close());
+
+document.querySelectorAll("nav div:first-child a").forEach(a => a.addEventListener("click", () => {
+  document.querySelector("nav .on").classList.remove("on");
+  a.classList.add("on");
+}));
+</script>
+</body>
+</html>
